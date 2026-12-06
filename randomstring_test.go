@@ -5,11 +5,6 @@ import (
 	"testing"
 )
 
-// Uncomment this function to see that rand.NewSource(1) is the same as the unseeded behavior before Go 1.20
-func init() {
-	Seed()
-}
-
 func TestString(t *testing.T) {
 	fmt.Printf("%x\n", String(10))
 }
@@ -46,4 +41,10 @@ func TestEnglishFrequencyString(t *testing.T) {
 func TestHumanFriendlyEnglishString(t *testing.T) {
 	fmt.Printf("%s\n", HumanFriendlyEnglishString(7))
 	fmt.Printf("%s\n", HumanFriendlyEnglishString(20))
+}
+
+func TestNotDeterministic(t *testing.T) {
+	if CookieFriendlyString(30) == CookieFriendlyString(30) {
+		t.Error("two generated strings are equal")
+	}
 }
